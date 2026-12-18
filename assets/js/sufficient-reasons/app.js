@@ -585,19 +585,24 @@ function initHook() {
     }
     const all = completions(fixed);
     cexList = all.filter((v) => phi(v) !== target).sort((a, b) => dist(a) - dist(b));
-    cexPos = 0;
     cell("all").innerHTML = mark(!cexList.length, `${fmtInt(all.length - cexList.length)} / ${fmtInt(all.length)}`);
     cell("note").innerHTML = cur.note;
+    resetCex();
+  }
+  // Counterexample button: "Show …" until clicked, then "Next counterex. (k/N)"
+  // with k = the one on display; Reset starts over.
+  function resetCex() {
+    cexPos = 0;
     cexBtn.disabled = !cexList.length;
     cexBtn.textContent = cexList.length ? "Show a counterexample" : "No counterexample exists";
   }
   root.querySelectorAll(".sr-tabs button").forEach((b) => b.addEventListener("click", () => select(b.dataset.expl)));
-  root.querySelector('[data-act="reset"]').addEventListener("click", () => ex.setBits(base));
+  root.querySelector('[data-act="reset"]').addEventListener("click", () => { ex.setBits(base); resetCex(); });
   cexBtn.addEventListener("click", () => {
     if (!cexList.length) return;
     ex.setBits(cexList[cexPos % cexList.length]);
     cexPos++;
-    cexBtn.textContent = `Next counterexample (${cexPos % cexList.length + 1}/${cexList.length})`;
+    cexBtn.textContent = `Next counterex. (${(cexPos - 1) % cexList.length + 1}/${cexList.length})`;
   });
   select("H");
 }

@@ -93,10 +93,10 @@
 .sr-note { font-size: .93rem; margin: .6rem 0 0; }
 .sr-sub { color: var(--muted); font-size: .88rem; }
 
-.sr-hook-body { display: grid; grid-template-columns: 240px 1fr; gap: 1.25rem; margin-top: .8rem; align-items: start; }
+.sr-hook-body { display: grid; grid-template-columns: 260px 1fr; gap: 1.25rem; margin-top: .8rem; align-items: start; }
 .sr-play-body { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.25rem; margin-top: .5rem; align-items: start; }
 .sr-graph { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
-.sr-hook-graph .sr-graph { max-width: 240px; }
+.sr-hook-graph .sr-graph { max-width: 240px; margin: 0 auto; }
 .sr-play-graph .sr-graph { max-height: 430px; }
 .sr-matrix { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
 
