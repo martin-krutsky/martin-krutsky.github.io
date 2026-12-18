@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   {%- if page.title %}
   {%- assign page_title = page.title | append: " · " | append: site.data.profile.name -%}
   {%- else %}
@@ -26,6 +27,11 @@
   <link rel="preload" href="/assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/lora-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/lora-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Apply a saved theme choice before first paint (no flash); otherwise
+    // the site follows the system setting via prefers-color-scheme.
+    try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
@@ -36,6 +42,7 @@
       <ul class="nav-links">
         <li><a href="/publications.html"{% if page.url == '/publications.html' %} aria-current="page"{% endif %}>Publications</a></li>
         <li><a href="/talks.html"{% if page.url == '/talks.html' %} aria-current="page"{% endif %}>Talks</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="Switch theme"></button></li>
       </ul>
     </nav>
   </header>
@@ -56,5 +63,30 @@
       </span>
     </div>
   </footer>
+  <script>
+    (function () {
+      var btn = document.querySelector(".theme-toggle"), root = document.documentElement;
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      function current() { return root.dataset.theme || (mq.matches ? "dark" : "light"); }
+      function paint() {
+        var dark = current() === "dark";
+        btn.textContent = dark ? "\u2600\uFE0F" : "\uD83C\uDF19";   // sun in dark mode, moon in light mode
+        btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+        btn.title = btn.getAttribute("aria-label");
+      }
+      btn.addEventListener("click", function () {
+        var next = current() === "dark" ? "light" : "dark";
+        var system = mq.matches ? "dark" : "light";
+        try {
+          // back to the browser's own theme = back to automatic
+          if (next === system) { delete root.dataset.theme; localStorage.removeItem("theme"); }
+          else { root.dataset.theme = next; localStorage.setItem("theme", next); }
+        } catch (e) { root.dataset.theme = next; }
+        paint();
+      });
+      mq.addEventListener("change", paint);
+      paint();
+    })();
+  </script>
 </body>
 </html>

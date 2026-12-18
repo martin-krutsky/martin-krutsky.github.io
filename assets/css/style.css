@@ -94,6 +94,7 @@
 
 /* Minimal academic theme */
 :root {
+  color-scheme: light dark;
   --bg: #ffffff;
   --text: #1f2328;
   --muted: #5f6670;
@@ -105,8 +106,11 @@
   --width: 800px;
 }
 
+/* Dark theme: follows the system setting unless the header toggle saved
+   an explicit choice (data-theme on <html>, see _layouts/default.html). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #15171c;
     --text: #e6e6e6;
     --muted: #9aa1ab;
@@ -115,6 +119,26 @@
     --accent-soft: #232742;
   }
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15171c;
+  --text: #e6e6e6;
+  --muted: #9aa1ab;
+  --border: #2b2f37;
+  --accent: #9fa9ff;
+  --accent-soft: #232742;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+/* Theme toggle (moon / sun) in the header */
+.theme-toggle {
+  font: inherit; font-size: 1.05rem; line-height: 1; cursor: pointer;
+  background: none; border: 1px solid transparent; border-radius: 999px;
+  padding: .3rem .4rem; margin: -.3rem 0;
+}
+.theme-toggle:hover { border-color: var(--border); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav-links { align-items: center; }
 
 *, *::before, *::after { box-sizing: border-box; }
 

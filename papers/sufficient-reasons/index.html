@@ -1,0 +1,147 @@
+---
+layout: default
+title: "Sufficient Reasons for Explaining GNNs"
+description: "Interactive companion to the ICLR 2027 paper Sufficient Reasons for Explaining GNNs: explanations of graph neural networks as certificates, including absent edges and features."
+---
+<link rel="stylesheet" href="/assets/css/sufficient-reasons.css">
+
+<article class="sr">
+  <header class="sr-head">
+    <p class="sr-venue">ICLR 2027</p>
+    <h1 class="page-title">Sufficient Reasons for Explaining GNNs</h1>
+    <p class="sr-authors"><a href="/"><strong>Martin Krutský</strong></a>, <a href="https://rostislavhorcik.github.io/">Rostislav Horčík</a>, <a href="https://gustiks.github.io/">Gustav Šír</a></p>
+    <p class="sr-affil">Czech Technical University in Prague, Faculty of Electrical Engineering</p>
+    <p class="item-links sr-links">
+      <a href="https://openreview.net/forum?id=eFKyLOWTWq">Paper (OpenReview)</a>
+      <a href="https://openreview.net/pdf?id=eFKyLOWTWq">PDF</a>
+      <a href="#cite">BibTeX</a>
+    </p>
+  </header>
+
+  <p class="sr-tldr"><strong>TL;DR.</strong> GNN explainers return a <em>subgraph</em> of the input and score it by fidelity. But the reason behind a prediction often involves what is <em>absent</em>: a missing edge, a neighbour that is <em>not</em> green. We explain a prediction by a <em>sufficient reason</em>: a minimal set of positive <em>and negative</em> facts about the input such that <em>every</em> graph of the same size satisfying them gets the same prediction. That makes the explanation a certificate rather than a score, and you can try to break it below.</p>
+
+  <section>
+    <h2>1&ensp;Passing fidelity is not explaining</h2>
+    <p>A classifier recognises the property <span class="sr-phi">“some node has <em>no green</em> neighbour and <em>at least one blue</em> neighbour”</span>. In the graph below, node <em>a</em> is the witness. Pick an explanation and compare what fidelity says with what happens across all <em>completions</em>, i.e. all three-node graphs consistent with the explanation.</p>
+
+    <div class="sr-panel" id="hook">
+      <div class="sr-tabs" role="tablist" aria-label="Explanation">
+        <button role="tab" data-expl="H" aria-selected="true">Subgraph 𝓗 = {b, c}</button>
+        <button role="tab" data-expl="H2">Subgraph 𝓗′ = {a, b}</button>
+        <button role="tab" data-expl="S">Sufficient reason 𝕊</button>
+      </div>
+      <div class="sr-hook-body">
+        <div class="sr-hook-graph">
+          <svg class="sr-graph" viewBox="0 0 10 10" aria-label="Three-node example graph"></svg>
+          <div class="sr-pred" aria-live="polite"></div>
+          <div class="sr-buttons">
+            <button data-act="cex">Show a counterexample</button>
+            <button data-act="reset">Reset</button>
+          </div>
+        </div>
+        <div class="sr-hook-side">
+          <div class="sr-chips" aria-label="Facts in the explanation"></div>
+          <table class="sr-tests">
+            <tbody>
+              <tr><th>Fidelity−: keep only the explanation</th><td data-t="fm"></td></tr>
+              <tr><th>Fidelity+: remove the explanation</th><td data-t="fp"></td></tr>
+              <tr><th>All same-size completions keep the prediction</th><td data-t="all"></td></tr>
+            </tbody>
+          </table>
+          <p class="sr-note" data-t="note"></p>
+        </div>
+      </div>
+      <p class="sr-hint">Click a node to change its colours, drag from node to node to add or remove an edge. Facts fixed by the explanation are locked.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2&ensp;Sufficient reasons</h2>
+    <div class="sr-def">
+      <p><strong>Definition.</strong> Let 𝒢 be a graph with <em>n</em> vertices and <em>f</em> a GNN. A set 𝕊 of ground literals true in 𝒢 (facts like <code>E(a,b)</code>, <code>Blue(b)</code>, but also <code>¬Green(c)</code> or <code>¬E(a,c)</code>) is a <em>sufficient reason</em> for <em>f</em>(𝒢) if every graph with <em>n</em> vertices that satisfies 𝕊 gets the prediction <em>f</em>(𝒢). It is <em>minimal</em> if no literal can be dropped.</p>
+    </div>
+    <p>Why fix the size? A GNN can treat graphs of different sizes completely differently, so no finite description of 𝒢 guarantees the prediction once vertices can be added. We show that, for a fixed size, a message-passing GNN's decision classes are finite unions of C<sub>2</sub>-equivalence classes, which gives a normal form for C<sub>2</sub> sentences modulo graph size. Every sufficient reason also comes with a canonical C<sub>2</sub> abstraction: the part of the explanation the GNN can actually see.</p>
+    <p>Checking all completions is infeasible (2<sup>65−k</sup> graphs already for the 10-node examples below), so we prune literals from the full description of 𝒢 and accept each removal only if sampled completions keep the prediction. This returns an ε-sufficient reason with an (ε, δ) PAC guarantee.</p>
+  </section>
+
+  <section class="sr-band">
+    <h2>3&ensp;Try to break an explanation</h2>
+    <p>Pick a real instance from the paper's experiments: a <strong>Mutagenicity molecule</strong>, or a 10-node graph with features <span class="sr-swatch p1"></span>P<sub>1</sub> and <span class="sr-swatch p2"></span>P<sub>2</sub> labelled by a C<sub>2</sub> property. Each comes with the <strong>actual trained GIN</strong>, which runs in your browser. Choose an explanation and try to change the prediction while respecting its locked facts, or let the sampler try for you.</p>
+
+    <div class="sr-panel" id="play">
+      <div class="sr-controls">
+        <label>Instance
+          <select data-c="instance"></select>
+        </label>
+      </div>
+      <div class="sr-controls">
+        <div class="sr-tabs" role="tablist" aria-label="Explainer" data-tabs="expl">
+          <button role="tab" data-expl="ours" aria-selected="true">Sufficient reason (ours)</button>
+          <button role="tab" data-expl="gnnexplainer">GNNExplainer</button>
+          <button role="tab" data-expl="graphmask">GraphMask</button>
+          <button role="tab" data-expl="subgraph">Subgraph search</button>
+        </div>
+      </div>
+      <div class="sr-modes" hidden>
+        <span class="sr-modes-label">Completions</span>
+        <div class="sr-tabs sr-tabs-small" role="tablist" aria-label="Completion distribution" data-tabs="mode">
+          <button role="tab" data-mode="uniform" aria-selected="true" title="Any element for every free atom, any free bond: also chemically implausible molecules">Uniform</button>
+          <button role="tab" data-mode="valence" title="Every atom stays within its valence limit (C 4, N 4, O 2, S 6, halogens 1)">Valence-respecting</button>
+        </div>
+        <span class="sr-sub">Which graphs count as completions. The explanations differ: uniform completions include implausible molecules, while valence-respecting ones keep every atom within its valence limit (C 4, N 4, O 2, S 6, halogens 1).</span>
+      </div>
+      <p class="sr-pattern"></p>
+      <div class="sr-play-body">
+        <div class="sr-play-graph">
+          <svg class="sr-graph" viewBox="0 0 10 10" aria-label="Test graph"></svg>
+          <div class="sr-pred" aria-live="polite"></div>
+        </div>
+        <div class="sr-play-matrix">
+          <svg class="sr-matrix" viewBox="0 0 10 10" aria-label="All literals: adjacency matrix and node features"></svg>
+          <div class="sr-legend">
+            <span><i class="lg lg-fixed"></i>fixed by explanation</span>
+            <span><i class="lg lg-on"></i>edge / feature present</span>
+            <span><i class="lg lg-changed"></i>changed by you</span>
+          </div>
+        </div>
+      </div>
+      <div class="sr-expl-info"></div>
+      <div class="sr-chips"></div>
+      <div class="sr-buttons">
+        <button data-act="sample">Random completion</button>
+        <button data-act="cex">Find a counterexample</button>
+        <button data-act="test">Test 1,000 completions</button>
+        <button data-act="reset">Reset</button>
+      </div>
+      <div class="sr-test" hidden>
+        <svg class="sr-dots" viewBox="0 0 500 200" aria-label="Sampled completions"></svg>
+        <p class="sr-test-summary" aria-live="polite"></p>
+      </div>
+      <p class="sr-hint">Graph: click a node to change its features, drag between nodes to toggle an edge. Matrix: click any free cell. Hover anything for details. <span class="sr-legend-graph"></span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>4&ensp;What the paper finds</h2>
+    <ul class="sr-findings">
+      <li>On eight C<sub>2</sub> target properties, four of them non-monotone, our method returns an ε-sufficient reason for <strong>100%</strong> of instances, positive and negative, often at the optimal size (e.g. 11 facts for the instance above).</li>
+      <li>At the same size, GNNExplainer and GraphMask explanations are almost <strong>never</strong> sufficient. Even when given more facts, they need over twice as many, and for 5 of the target classes no size works.</li>
+      <li>Subgraph search succeeds on positive instances of monotone properties, but collapses elsewhere: a subgraph cannot say what must be <em>absent</em>.</li>
+      <li>On real <strong>Mutagenicity</strong> molecules, our reasons recover a nitro group plus the absent bonds that keep it intact. With valence-respecting completions, the baselines become sufficient only near the full input.</li>
+    </ul>
+  </section>
+
+  <section id="cite">
+    <h2>Cite</h2>
+<pre class="sr-bib"><code>@inproceedings{krutsky2027sufficient,
+  title     = {Sufficient Reasons for Explaining {GNN}s},
+  author    = {Krutsk{\'y}, Martin and Hor{\v{c}}{\'\i}k, Rostislav and {\v{S}}{\'\i}r, Gustav},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=eFKyLOWTWq}
+}</code></pre>
+  </section>
+</article>
+
+<div class="sr-tooltip" role="tooltip" hidden></div>
+<script type="module" src="/assets/js/sufficient-reasons/app.js"></script>

@@ -1,5 +1,9 @@
 [
   {
+    "date": "Dec 2026",
+    "text": "<a href=\"/papers/sufficient-reasons/\">Sufficient Reasons for Explaining GNNs</a> accepted at ICLR 2027. The paper page lets you try to break its explanations in the browser."
+  },
+  {
     "date": "Oct 2026",
     "text": "Co-organized the <a href=\"https://rai.fel.cvut.cz/events/rai-workshop-2026-recap/\">First Prague Workshop on Responsible AI</a> at FEE CTU (130+ registrations)."
   },
