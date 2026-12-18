@@ -12,3 +12,5 @@ exclude:
   - Gemfile.lock
   - vendor
   - .idea
+  - local
+  - assets/data/sufficient-reasons/check.json

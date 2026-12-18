@@ -4,6 +4,25 @@
   "description": "Peer-reviewed papers, preprints, and theses. See also Google Scholar.",
   "papers": [
     {
+      "title": "Sufficient Reasons for Explaining GNNs",
+      "authors": "M. Krutský, R. Horčík, G. Šír",
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "year": "2027",
+      "type": "Conference",
+      "selected": true,
+      "description": "GNN explainers return subgraphs scored by fidelity, yet a prediction often depends on what is absent: a missing edge, or a neighbour without some feature. We explain a prediction by a sufficient reason, a minimal set of positive and negative facts such that every graph of the same size satisfying them gets the same prediction: a certificate rather than a score. Using the C2 logic characterization of message-passing GNNs, we show their decision classes are stratified by graph size and give every reason a canonical C2 abstraction. A randomized algorithm finds ε-sufficient reasons with PAC guarantees for all tested instances, where existing explainers mostly fail.",
+      "links": [
+        {
+          "text": "Interactive page",
+          "url": "/papers/sufficient-reasons/"
+        },
+        {
+          "text": "Paper (OpenReview)",
+          "url": "https://openreview.net/forum?id=eFKyLOWTWq"
+        }
+      ]
+    },
+    {
       "title": "Binarizing Physics-Inspired GNNs for Combinatorial Optimization",
       "authors": "M. Krutský, G. Šír, V. Kungurtsev, G. Korpas",
       "venue": "European Conference on Artificial Intelligence (ECAI)",
