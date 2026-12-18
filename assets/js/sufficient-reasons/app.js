@@ -258,7 +258,7 @@ class Explorer {
     if (w.categorical) {
       const p = w.element(this.bits, i), pin = this.pinnedElement(i);
       const excl = [...Array(w.m).keys()].filter((q) => this.fixed.has(w.featBit(i, q)) && !this.base[w.featBit(i, q)]);
-      body = `${w.feats[p].name}${pin >= 0 ? " (pinned 🔒)" : this.nodeChanged(i) ? " (changed ✎)" : ""}` +
+      body = `${w.feats[p].title || w.feats[p].name}${pin >= 0 ? " (pinned 🔒)" : this.nodeChanged(i) ? " (changed ✎)" : ""}` +
         (excl.length ? `<br>excluded: ${excl.map((q) => w.feats[q].name).join(", ")} 🔒` : "");
     } else {
       body = w.feats.map((f, p) => {
@@ -395,14 +395,14 @@ class Explorer {
         if (!this.fixed.has(b)) continue;
         el("circle", {
           cx: x, cy: y, r: rr, fill: "none",
-          style: `stroke:${w.feats[p].ring};stroke-width:2;${this.base[b] ? "" : "stroke-dasharray:3 2.2"}`,
+          style: `stroke:${w.feats[p].ring};stroke-width:2;${this.base[b] ? "" : "stroke-dasharray:2.4 1.8"}`,
         }, g);
         rr += 3.2;
       }
       if (this.nodeChanged(i)) el("circle", { class: "n-changed", cx: x, cy: y, r: rr + 0.6 }, g);
       if (w.categorical) {
         const p = w.element(this.bits, i);
-        el("text", { class: "n-elem", x, y, style: `fill:${w.feats[p].ring}` }, g).textContent = w.feats[p].name;
+        el("text", { class: "n-elem", x, y, style: `fill:${w.feats[p].ring}` }, g).textContent = w.feats[p].short || w.feats[p].name;
         el("text", { class: "n-idx", x: x + R * 0.95, y: y - R * 0.95 }, g).textContent = w.labels[i];
       } else {
         el("text", { class: "n-label", x, y }, g).textContent = w.labels[i];
@@ -751,7 +751,7 @@ async function initPlay() {
     if (isMol()) {
       w = new World({
         n: inst.n, m: inst.m, categorical: true, pos: inst.layout, W: 240, pad: 26,
-        feats: inst.elements.map((name) => ({ name, short: name === "other" ? "…" : name, fill: "color-mix(in srgb, " + ELEMENT_COLORS[name] + " 45%, transparent)", ring: ELEMENT_COLORS[name] })),
+        feats: inst.elements.map((name) => ({ name, short: name === "other" ? "X" : name, title: name === "other" ? "other (P, I, Na, K, Li, Ca)" : name, fill: "color-mix(in srgb, " + ELEMENT_COLORS[name] + " 45%, transparent)", ring: ELEMENT_COLORS[name] })),
       });
       bondW = new Array(w.E).fill(1);
       for (const [u, v, o] of inst.bond_orders) bondW[w.edgeBit(u, v)] = o;

@@ -138,9 +138,9 @@
 .sr svg text { font-family: var(--sans); fill: var(--text); }
 .sr .e-free { stroke: var(--edge); stroke-width: 1.6; }
 .sr .e-fixed { stroke: var(--fixed); stroke-width: 3.2; }
-.sr .e-fixed-abs { stroke: var(--fixed); stroke-width: 2.4; stroke-dasharray: 5 4; }
+.sr .e-fixed-abs { stroke: var(--fixed); stroke-width: 2.2; stroke-dasharray: 3.5 2.5; }
 .sr .e-added { stroke: var(--changed); stroke-width: 2.6; }
-.sr .e-removed { stroke: var(--changed); stroke-width: 1.8; stroke-dasharray: 2 4; }
+.sr .e-removed { stroke: var(--changed); stroke-width: 1.8; stroke-dasharray: 2 2; }
 .sr .e-hit { stroke: transparent; stroke-width: 12; cursor: pointer; }
 .sr .e-hl { stroke: var(--accent); stroke-width: 6; opacity: .35; }
 .sr .n-body { stroke: var(--fixed); stroke-width: 1.2; }
