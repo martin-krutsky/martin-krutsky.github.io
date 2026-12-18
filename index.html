@@ -27,31 +27,56 @@ layout: default
 
 <section>
   <h2>News</h2>
-  <ul class="news">
-    {%- for n in site.data.news %}
-    <li><span class="news-date">{{ n.date }}</span><span>{{ n.text }}</span></li>
+  <ul class="dated">
+    {%- for n in site.data.news limit: 4 %}
+    <li><span class="dated-when">{{ n.date }}</span><span>{{ n.text }}</span></li>
     {%- endfor %}
   </ul>
-</section>
-
-<section>
-  <h2>{{ site.data.research.title }}</h2>
-  <div class="areas">
-    {%- for a in site.data.research.areas %}
-    <div class="area">
-      <h3>{{ a.title }}</h3>
-      <p>{{ a.description }}</p>
-    </div>
-    {%- endfor %}
-  </div>
+  {%- if site.data.news.size > 4 %}
+  <details class="older">
+    <summary>Older news</summary>
+    <ul class="dated">
+      {%- for n in site.data.news offset: 4 %}
+      <li><span class="dated-when">{{ n.date }}</span><span>{{ n.text }}</span></li>
+      {%- endfor %}
+    </ul>
+  </details>
+  {%- endif %}
 </section>
 
 <section>
   <h2>Selected publications</h2>
-  <ul class="items">
+  {%- for paper in site.data.papers.papers %}
+  {%- if paper.featured %}
+  <article class="featured">
+    <a class="featured-art" href="{{ paper.links[0].url }}" tabindex="-1" aria-hidden="true">
+      {%- comment %} Sketch of a sufficient reason: a present edge (solid) and an absent edge (dashed) around the witness node {% endcomment %}
+      <svg viewBox="22 4 86 86" role="presentation">
+        <line class="fa-edge" x1="40" y1="30" x2="86" y2="22"/>
+        <line class="fa-abs" x1="40" y1="30" x2="70" y2="74"/>
+        <line class="fa-free" x1="86" y1="22" x2="70" y2="74"/>
+        <circle class="fa-n fa-witness" cx="40" cy="30" r="12"/>
+        <circle class="fa-n fa-blue" cx="86" cy="22" r="10"/>
+        <circle class="fa-n fa-green" cx="70" cy="74" r="10"/>
+        <text x="40" y="30">a</text>
+      </svg>
+    </a>
+    <div>
+      <p class="featured-venue">{{ paper.venue_short }}</p>
+      <h3 class="featured-title"><a href="{{ paper.links[0].url }}">{{ paper.title }}</a></h3>
+      <p class="featured-teaser">{{ paper.teaser }}</p>
+      {% include links.html links=paper.links %}
+    </div>
+  </article>
+  {%- endif %}
+  {%- endfor %}
+  <ul class="pubs">
     {%- for paper in site.data.papers.papers %}
-    {%- if paper.selected %}
-    {% include paper.html paper=paper %}
+    {%- if paper.selected and paper.featured != true %}
+    <li>
+      <a href="{{ paper.links[0].url }}">{{ paper.title }}</a>
+      <span class="pubs-venue">{{ paper.venue_short | default: paper.year }}</span>
+    </li>
     {%- endif %}
     {%- endfor %}
   </ul>
@@ -60,10 +85,7 @@ layout: default
 
 <section>
   <h2>Experience</h2>
-  <h3 class="cv-heading">Research</h3>
-  {% include cv-list.html items=site.data.experience.research %}
-  <h3 class="cv-heading">Industry</h3>
-  {% include cv-list.html items=site.data.experience.industry %}
+  {% include cv-list.html items=site.data.experience.experience %}
   <h3 class="cv-heading">Education</h3>
   {% include cv-list.html items=site.data.experience.education %}
   <p class="more"><a href="/assets/files/cv.pdf">Full CV (PDF) →</a></p>

@@ -5,6 +5,9 @@
   "papers": [
     {
       "title": "Sufficient Reasons for Explaining GNNs",
+      "featured": true,
+      "venue_short": "ICLR 2027",
+      "teaser": "Explanations of GNN predictions as certificates rather than scores: minimal sets of present <em>and absent</em> facts that fix the prediction. Try to break them in your browser.",
       "authors": "M. Krutský, R. Horčík, G. Šír",
       "venue": "International Conference on Learning Representations (ICLR)",
       "year": "2027",
@@ -24,6 +27,7 @@
     },
     {
       "title": "Binarizing Physics-Inspired GNNs for Combinatorial Optimization",
+      "venue_short": "ECAI 2025",
       "authors": "M. Krutský, G. Šír, V. Kungurtsev, G. Korpas",
       "venue": "European Conference on Artificial Intelligence (ECAI)",
       "year": "2025",
@@ -32,8 +36,8 @@
       "description": "Building on insights from fuzzy logic and binarized neural networks, we developed methods that significantly improve the performance of Physics-inspired graph neural networks (PI-GNNs) on dense combinatorial optimization problems. Our research found that PI-GNNs struggle with denser problems due to their dependency on phase transition during training. We resolved the issue by informing the network about the relaxation of the underlying binary problem, adjusting the activation function and the loss.",
       "links": [
         {
-          "text": "Paper",
-          "url": "https://ebooks.iospress.nl/doi/10.3233/FAIA251038"
+          "text": "Paper (ECAI proceedings)",
+          "url": "https://ebooks.iospress.nl/volumearticle/75974"
         },
         {
           "text": "Preprint (arXiv)",
@@ -43,6 +47,7 @@
     },
     {
       "title": "Geometric Deep Learning for the Rubik's Cube Group",
+      "venue_short": "IEEE TNNLS 2025",
       "authors": "M. Krutský and G. Šír",
       "venue": "IEEE Transactions on Neural Networks and Learning Systems",
       "year": "2025",
@@ -58,12 +63,17 @@
     },
     {
       "title": "XAI Desiderata for Trustworthy AI: Insights from the AI Act",
+      "venue_short": "TRUST-AI workshop, ECAI 2025",
       "authors": "M. Krutský, J. Němeček, J. Peleška, P. Gürtler, G. Šír",
       "venue": "The European Workshop on Trustworthy AI (ECAI 2025), Bologna",
       "year": "2025",
       "type": "Workshop",
       "description": "We propose a governance-aligned framework for evaluating explainable-AI methods, drawing on key desiderata from recent XAI research. The framework assesses explanation techniques along dimensions such as stakeholder understandability, faithfulness, verifiability, actionability, and scalability. By linking these criteria to practical oversight and audit needs, including those emerging under the EU AI Act, the approach helps institutions select XAI methods that integrate effectively into organizational decision processes and compliance workflows.",
       "links": [
+        {
+          "text": "Paper (CEUR-WS)",
+          "url": "https://ceur-ws.org/Vol-4132/short12.pdf"
+        },
         {
           "text": "Preprint (PDF)",
           "url": "https://rai.fel.cvut.cz/papers/XAI_Desiderata_TRUST_AI.pdf"

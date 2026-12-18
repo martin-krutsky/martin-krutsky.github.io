@@ -1,8 +1,10 @@
-<ul class="cv-list">
+<ul class="dated">
   {%- for e in include.items %}
+  {%- unless e.home == false %}
   <li>
-    <span class="cv-what"><strong>{{ e.role }}</strong>, {% if e.url %}<a href="{{ e.url }}">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}{% if e.note %}, {{ e.note }}{% endif %}</span>
-    <span class="cv-when">{{ e.dates }}</span>
+    <span class="dated-when">{{ e.dates }}</span>
+    <span><strong>{{ e.role }}</strong>, {% if e.url %}<a href="{{ e.url }}">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}{% if e.note %}, {{ e.note }}{% endif %}</span>
   </li>
+  {%- endunless %}
   {%- endfor %}
 </ul>

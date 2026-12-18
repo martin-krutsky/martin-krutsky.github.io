@@ -9,12 +9,11 @@ All content lives in `_data/` as JSON:
 
 | File | What it holds |
 | --- | --- |
-| `profile.json` | Name, role, photo, contact links, About Me paragraphs |
-| `news.json` | Dated news items on the homepage (newest first) |
-| `research.json` | The three research areas on the homepage |
-| `papers.json` | Publications; `"selected": true` puts a paper on the homepage. `type` decides the section on the Publications page (Conference/Journal/Workshop, Preprint, \*Thesis) |
+| `profile.json` | Name, role, photo, contact links, About paragraph |
+| `news.json` | Dated news items (newest first); the homepage shows four and folds the rest under "Older news" |
+| `papers.json` | Publications; `"selected": true` puts a paper on the homepage (as title + `venue_short`); `"featured": true` with a `teaser` shows it as the highlighted card above them. `type` decides the section on the Publications page (Conference/Journal/Workshop, Preprint, \*Thesis) |
 | `talks.json` | Talks and events (newest first) |
-| `experience.json` | Research, industry, and education entries on the homepage |
+| `experience.json` | Experience and education entries on the homepage; `"home": false` keeps an entry in the data but off the page |
 
 The CV download is `assets/files/cv.pdf`.
 
