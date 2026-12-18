@@ -1,7 +1,7 @@
 # martin-krutsky.github.io
 
 Personal academic website of Martin Krutský, built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages.
-GitHub Pages builds the site automatically on every push to `master`; no build step or workflow is needed.
+GitHub Pages builds the site automatically on every push to `main`; no build step or workflow is needed.
 
 ## Editing content
 
